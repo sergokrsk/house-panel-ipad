@@ -77,6 +77,31 @@
     }
 }
 
+- (void)handleURL:(NSURL *)url {
+    if (![url.scheme.lowercaseString isEqualToString:@"housepanel"]) {
+        return;
+    }
+    NSURLComponents *components = [NSURLComponents componentsWithURL:url resolvingAgainstBaseURL:NO];
+    NSString *token = nil;
+    for (NSURLQueryItem *item in components.queryItems) {
+        if ([item.name isEqualToString:@"token"]) {
+            token = item.value;
+            break;
+        }
+    }
+    if (token.length == 0) {
+        return;
+    }
+    token = [token stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (token.length == 0) {
+        return;
+    }
+    self.observedToken = YES;
+    self.lastToken = token;
+    [KeychainStore save:token forAccount:@"token"];
+    [self loadPanelWithToken:token base:self.lastBase];
+}
+
 - (void)syncFromWeb {
     NSString *js = [NSString stringWithFormat:@"localStorage.getItem('%@')", [self cfgKey]];
     __weak typeof(self) weakSelf = self;

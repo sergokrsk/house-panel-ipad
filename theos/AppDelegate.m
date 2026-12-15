@@ -11,4 +11,11 @@
     return YES;
 }
 
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary *)options {
+    if ([self.window.rootViewController isKindOfClass:[ViewController class]]) {
+        [(ViewController *)self.window.rootViewController handleURL:url];
+    }
+    return YES;
+}
+
 @end
