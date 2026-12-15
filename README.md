@@ -30,9 +30,8 @@
 Публичный GitHub-репозиторий уже создан:
 `https://github.com/sergokrsk/house-panel-ipad`.
 
-1. Залейте содержимое этой папки в репозиторий.
-2. Откройте **Actions → Build unsigned iPad IPA (Theos/Linux) → Run workflow**.
-3. После сборки скачайте артефакт **HousePanel-unsigned-ipa-linux** и
+1. Откройте **Actions → Build unsigned iPad IPA (Theos/Linux) → Run workflow**.
+2. После сборки скачайте артефакт **HousePanel-unsigned-ipa-linux** и
    распакуйте `HousePanel-unsigned.ipa`.
 
 `Build unsigned iPad IPA (Theos/Linux)` собирает неподписанный IPA, поэтому

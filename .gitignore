@@ -5,4 +5,5 @@ xcuserdata/
 HousePanel.xcodeproj/
 HousePanel-unsigned.ipa
 Payload/
+out/
 .DS_Store
