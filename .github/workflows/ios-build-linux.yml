@@ -33,6 +33,11 @@ jobs:
           APP=$(find theos/.theos -type d -name 'HousePanel.app' | head -n 1)
           echo "APP=$APP"
           test -n "$APP"
+          test -f "$APP/HousePanel"
+          cp theos/Info.plist "$APP/Info.plist"
+          cp -R theos/Resources/. "$APP/"
+          printf 'APPL????' > "$APP/PkgInfo"
+          test -f "$APP/Info.plist"
           rm -rf "$APP/_CodeSignature"
           rm -rf Payload HousePanel-unsigned.ipa
           mkdir Payload
