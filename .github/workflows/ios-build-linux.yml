@@ -1,0 +1,47 @@
+name: Build unsigned iPad IPA (Theos/Linux)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'theos/**'
+      - '.github/workflows/ios-build-linux.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+        env:
+          CI: "true"
+
+      - name: Build app
+        run: |
+          export THEOS="$HOME/theos"
+          export PATH="$THEOS/bin:$THEOS/toolchain/linux/iphone/bin:$PATH"
+          cd theos
+          make -j"$(nproc)"
+
+      - name: Package unsigned IPA
+        run: |
+          APP=$(find theos/.theos -type d -name 'HousePanel.app' | head -n 1)
+          echo "APP=$APP"
+          test -n "$APP"
+          rm -rf "$APP/_CodeSignature"
+          rm -rf Payload HousePanel-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -r HousePanel-unsigned.ipa Payload
+          ls -lh HousePanel-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HousePanel-unsigned-ipa-linux
+          path: HousePanel-unsigned.ipa
