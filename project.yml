@@ -1,0 +1,31 @@
+name: HousePanel
+options:
+  bundleIdPrefix: ru.home
+  deploymentTarget:
+    iOS: "12.0"
+  createIntermediateGroups: true
+targets:
+  HousePanel:
+    type: application
+    platform: iOS
+    deploymentTarget: "12.0"
+    sources:
+      - path: HousePanel
+        excludes:
+          - "Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.home.panel.ios
+        PRODUCT_NAME: HousePanel
+        INFOPLIST_FILE: HousePanel/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "2"
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "12.0"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        ENABLE_BITCODE: "NO"
+        GENERATE_INFOPLIST_FILE: "NO"
+        SUPPORTED_PLATFORMS: iphoneos
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
