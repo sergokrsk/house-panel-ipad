@@ -10,6 +10,20 @@
 * `HousePanel/` — Swift/Xcode-версия для сборки на macOS (оставлена как
   запасной вариант; GitHub-hosted macOS-раннеры сейчас перегружены).
 
+## Текущее состояние (16.12.2026)
+
+* IPA установлен на iPad Air 1 (iOS 12.5.8), приложение работает, токен
+  хранится в Keychain;
+* первый вход выполнен QR-ссылкой `housepanel://setup?token=...`;
+* Sideloadly установлен в `C:\Sideloadly`, запуск — через
+  `C:\SideloadlyTemp\Start-Sideloadly.cmd`;
+* приложение уже записано в автообновление Sideloadly (`TTL 7 дней`,
+  refresh через 96 часов), но нужен включённый ПК;
+* для автономного обновления без ПК нужен AltStore/AltServer на HAOS;
+  для iOS 12.5.8 подходит AltStore **1.6.1** (`MinimumOSVersion 12.2`),
+  SideStore не подходит (iOS 14+);
+* подробный журнал: `../ipad-panel/docs/ipad-native-app.md`.
+
 ## Как это работает
 
 * адрес панели по умолчанию: `http://192.168.0.23/local/panel/index.html`;
